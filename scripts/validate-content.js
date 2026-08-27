@@ -65,14 +65,22 @@ if (!/data analyst/i.test(indexSource) || !/Python/i.test(indexSource)) {
   fail("visible page copy must clearly mention Python and data analyst work.");
 }
 
-["Why It Matters", "How To Teach It", "Common Mistakes", "Check For Understanding"].forEach((phrase) => {
-  if (!appSource.includes(phrase)) {
+["What It Means", "Why Analysts Care", "Common Mistakes", "Check:"].forEach((phrase) => {
+  if (!indexSource.includes(phrase)) {
     fail(`concept guide must include ${phrase} sections.`);
   }
 });
 
-if (appSource.match(/group: "/g).length < 15) {
-  fail("concept guide must include at least 15 detailed concept entries.");
+if ((indexSource.match(/<details class="concept-card/g) || []).length < 15) {
+  fail("concept guide must include at least 15 detailed native lesson sections.");
+}
+
+if (!indexSource.includes("<summary") || !indexSource.includes('id="expand-all"') || !indexSource.includes('id="collapse-all"')) {
+  fail("concept guide must use native lesson summaries with expand and collapse controls.");
+}
+
+if (appSource.includes("renderConcepts")) {
+  fail("concept lessons must not be generated at runtime.");
 }
 
 ["Portfolio Project", "Labs That Matter"].forEach((phrase) => {

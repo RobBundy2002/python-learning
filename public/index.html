@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="A detailed Python and data-analysis field guide for a beginner preparing for data analyst work."
+      content="A practical Python and data-analysis learning guide for a beginner preparing for data analyst work."
     >
     <title>Python Data Analyst Field Guide</title>
     <link rel="manifest" href="manifest.json">
@@ -19,7 +19,7 @@
       </a>
       <nav class="top-nav" aria-label="Primary navigation">
         <a href="#path">Path</a>
-        <a href="#concepts">Concepts</a>
+        <a href="#concepts">Lessons</a>
         <a href="#data">Data</a>
         <a href="#review">Review</a>
       </nav>
@@ -29,15 +29,16 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow">Python fundamentals for analyst work</p>
-          <h1 id="hero-title">Learn the ideas before memorizing syntax.</h1>
+          <h1 id="hero-title">Learn the ideas, then write the code.</h1>
           <p class="hero-lede">
-            This guide explains the basic programming and data concepts a new
-            analyst needs: variables, types, loops, functions, files, pandas,
-            cleaning, grouping, charts, and how to reason about each step.
+            This is a weekend field guide for teaching Python to a future data
+            analyst. It explains variables, types, loops, functions, files,
+            pandas, cleaning, grouping, joins, charts, and how to talk about
+            the result in plain English.
           </p>
           <div class="hero-actions" aria-label="Primary actions">
-            <a class="button primary" href="#concepts">Start with concepts</a>
-            <a class="button secondary" href="#data">Study data work</a>
+            <a class="button primary" href="#concepts">Open the lessons</a>
+            <a class="button secondary" href="#review">Ask review questions</a>
           </div>
         </div>
         <figure class="hero-media">
@@ -52,7 +53,7 @@
         <div class="progress-panel">
           <div>
             <p class="section-kicker">Understanding tracker</p>
-            <h2>Concept Progress</h2>
+            <h2>Lesson Progress</h2>
           </div>
           <div class="progress-meter" aria-live="polite">
             <span id="progress-value">0%</span>
@@ -64,15 +65,15 @@
 
         <div class="stat-grid" aria-label="Guide contents">
           <div class="stat">
-            <span>19</span>
-            <p>core concepts</p>
+            <span>18</span>
+            <p>expandable lessons</p>
           </div>
           <div class="stat">
-            <span>40+</span>
-            <p>plain-English explanations</p>
+            <span>50+</span>
+            <p>plain-English notes</p>
           </div>
           <div class="stat">
-            <span>20+</span>
+            <span>18</span>
             <p>code examples</p>
           </div>
           <div class="stat">
@@ -87,35 +88,1087 @@
           <p class="section-kicker">Learning path</p>
           <h2>Teach It In This Order</h2>
           <p>
-            Start with the mental model, then Python building blocks, then data
-            analysis habits. Each block builds vocabulary he will reuse later.
+            Do not start with pandas. Start with the basic programming moves,
+            then connect those moves to tabular data and analyst questions.
           </p>
         </div>
 
-        <div class="timeline" id="path-list"></div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <time>Block 1</time>
+            <h3>Mental Model</h3>
+            <p>
+              A program is a repeatable recipe. It takes input, transforms it,
+              and produces output. Every lesson should answer: what went in,
+              what changed, and what came out?
+            </p>
+            <ul>
+              <li>Run tiny files before writing big code.</li>
+              <li>Use <code>print()</code> to make invisible values visible.</li>
+              <li>Read errors as clues: file, line, error type, message.</li>
+            </ul>
+          </article>
+          <article class="timeline-item">
+            <time>Block 2</time>
+            <h3>Python Building Blocks</h3>
+            <p>
+              Variables name values. Types control what operations work. Lists
+              and dictionaries hold groups of values. Loops repeat work.
+              Functions name reusable logic.
+            </p>
+            <ul>
+              <li>Trace examples by hand before running them.</li>
+              <li>Say the type of every value out loud.</li>
+              <li>Practice explaining indentation and loop flow.</li>
+            </ul>
+          </article>
+          <article class="timeline-item">
+            <time>Block 3</time>
+            <h3>Data Analyst Workflow</h3>
+            <p>
+              Analysts load data, inspect rows and columns, clean issues,
+              define metrics, compare groups, make charts, and explain a useful
+              next step.
+            </p>
+            <ul>
+              <li>Know what one row represents before calculating anything.</li>
+              <li>Check missing values, duplicates, and types.</li>
+              <li>Turn every result into a finding, caveat, and next question.</li>
+            </ul>
+          </article>
+        </div>
       </section>
 
       <section id="concepts" class="section-band light">
         <div class="section-heading">
-          <p class="section-kicker">Detailed lessons</p>
-          <h2>Concept Explanations</h2>
+          <p class="section-kicker">Click-to-open lessons</p>
+          <h2>Core Python And Data Concepts</h2>
           <p>
-            These are teaching notes, not a task list. Read the explanation,
-            run the example, then mark the concept only when he can explain it
-            without looking.
+            Click any lesson title to open it. Use the filters to narrow the
+            list, and check off a lesson only when he can explain it without
+            reading the text.
           </p>
         </div>
 
-        <div class="tabs" role="tablist" aria-label="Concept filters">
-          <button class="tab active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button class="tab" type="button" data-filter="setup" role="tab" aria-selected="false">Setup</button>
-          <button class="tab" type="button" data-filter="python" role="tab" aria-selected="false">Python</button>
-          <button class="tab" type="button" data-filter="flow" role="tab" aria-selected="false">Flow</button>
-          <button class="tab" type="button" data-filter="data" role="tab" aria-selected="false">Data</button>
-          <button class="tab" type="button" data-filter="pandas" role="tab" aria-selected="false">pandas</button>
+        <div class="concept-toolbar" aria-label="Lesson controls">
+          <div class="tabs" role="tablist" aria-label="Concept filters">
+            <button class="tab active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="tab" type="button" data-filter="setup" role="tab" aria-selected="false">Setup</button>
+            <button class="tab" type="button" data-filter="python" role="tab" aria-selected="false">Python</button>
+            <button class="tab" type="button" data-filter="flow" role="tab" aria-selected="false">Flow</button>
+            <button class="tab" type="button" data-filter="data" role="tab" aria-selected="false">Data</button>
+            <button class="tab" type="button" data-filter="pandas" role="tab" aria-selected="false">pandas</button>
+          </div>
+          <div class="toolbar-actions">
+            <button class="text-button" id="expand-all" type="button">Expand all</button>
+            <button class="text-button" id="collapse-all" type="button">Collapse all</button>
+          </div>
         </div>
 
-        <div class="concept-list" id="concept-list"></div>
+        <div class="concept-list" id="concept-list">
+          <details class="concept-card" data-group="setup" open>
+            <summary>
+              <span class="concept-number">01</span>
+              <span class="summary-copy">
+                <span class="summary-title">Files, folders, terminal, and running Python</span>
+                <span class="summary-text">Python code lives in files. The terminal tells the computer to run those files.</span>
+              </span>
+            </summary>
+            <div class="concept-body">
+              <section>
+                <h4>What It Means</h4>
+                <p>
+                  A folder is the workspace. A Python file usually ends in
+                  <code>.py</code>. The terminal has a current folder, and
+                  commands run from that location. If the terminal is pointed at
+                  the wrong folder, Python may not find the file or dataset.
+                </p>
+                <p>
+                  The command <code>python3 script.py</code> means: use Python
+                  3 to run the file named <code>script.py</code>. Output is what
+                  the program prints. An error is Python telling you what line
+                  it could not execute.
+                </p>
+              </section>
+              <section>
+                <h4>How To Teach It</h4>
+                <ol>
+                  <li>Create a folder called <code>python-weekend</code>.</li>
+                  <li>Create <code>hello.py</code> inside it.</li>
+                  <li>Run it, then intentionally misspell the file name so he sees a normal error.</li>
+                </ol>
+              </section>
+              <section>
+                <h4>Example</h4>
+                <pre><code>print("Python is running")
+
+name = "Jordan"
+print("Analyst:", name)</code></pre>
+              </section>
+              <section>
+                <h4>Common Mistakes</h4>
+                <ul>
+                  <li>Running a file from the wrong folder.</li>
+                  <li>Naming a file <code>python.py</code> or <code>pandas.py</code>.</li>
+                  <li>Changing ten lines before checking if the first line runs.</li>
+                </ul>
+              </section>
+              <p class="check-line">Check: can he explain folder, file, command, output, and error?</p>
+            </div>
+            <label class="understood-control">
+              <input type="checkbox" data-progress-id="setup-terminal">
+              <span>Understood</span>
+            </label>
+          </details>
+
+          <details class="concept-card" data-group="python" open>
+            <summary>
+              <span class="concept-number">02</span>
+              <span class="summary-copy">
+                <span class="summary-title">Variables and values</span>
+                <span class="summary-text">A value is data. A variable is a name that points to data.</span>
+              </span>
+            </summary>
+            <div class="concept-body">
+              <section>
+                <h4>What It Means</h4>
+                <p>
+                  A value is an actual piece of information: <code>24.50</code>,
+                  <code>"East"</code>, or <code>True</code>. A variable is the
+                  name you give that value so you can use it later. In
+                  <code>price = 24.50</code>, <code>price</code> is the variable
+                  and <code>24.50</code> is the value.
+                </p>
+                <p>
+                  The equals sign assigns the value on the right to the name on
+                  the left. It does not mean algebra equality. In programming,
+                  <code>total = total + revenue</code> means "calculate a new
+                  value, then store it back in total."
+                </p>
+              </section>
+              <section>
+                <h4>Why Analysts Care</h4>
+                <p>
+                  Analyst code is full of named ideas: <code>file_path</code>,
+                  <code>orders</code>, <code>revenue</code>, <code>region</code>,
+                  <code>conversion_rate</code>. Good names make the analysis
+                  easier to trust and explain.
+                </p>
+              </section>
+              <section>
+                <h4>Example</h4>
+                <pre><code>price = 24.50
+quantity = 3
+revenue = price * quantity
+
+print(revenue)</code></pre>
+              </section>
+              <section>
+                <h4>Common Mistakes</h4>
+                <ul>
+                  <li>Using vague names like <code>x</code>, <code>thing</code>, or <code>data</code>.</li>
+                  <li>Forgetting that <code>Revenue</code> and <code>revenue</code> are different names.</li>
+                  <li>Putting quotes around numbers that need math.</li>
+                </ul>
+              </section>
+              <p class="check-line">Check: can he point to the variable, value, assignment, and output?</p>
+            </div>
+            <label class="understood-control">
+              <input type="checkbox" data-progress-id="values-variables">
+              <span>Understood</span>
+            </label>
+          </details>
+
+          <details class="concept-card" data-group="python">
+            <summary>
+              <span class="concept-number">03</span>
+              <span class="summary-copy">
+                <span class="summary-title">Data types</span>
+                <span class="summary-text">A type tells Python what kind of value something is and what operations make sense.</span>
+              </span>
+            </summary>
+            <div class="concept-body">
+              <section>
+                <h4>What It Means</h4>
+                <p>
+                  Strings are text, integers are whole numbers, floats are
+                  decimal numbers, booleans are <code>True</code> or
+                  <code>False</code>, and <code>None</code> means no value.
+                  Python uses the type to decide what an operation means.
+                </p>
+                <p>
+                  <code>10 + 5</code> is numeric addition. <code>"10" + "5"</code>
+                  joins text and gives <code>"105"</code>. This is one of the
+                  most important beginner data-analysis bugs.
+                </p>
+              </section>
+              <section>
+                <h4>Why Analysts Care</h4>
+                <p>
+                  CSV files often import numbers and dates as text. Before doing
+                  math, check what type Python sees. A salary stored as text
+                  cannot be averaged correctly until it is converted.
+                </p>
+              </section>
+              <section>
+                <h4>Example</h4>
+                <pre><code>salary_text = "72000"
+salary = int(salary_text)
+
+print(type(salary_text))
+print(type(salary))
+print(salary + 3000)</code></pre>
+              </section>
+              <section>
+                <h4>Common Mistakes</h4>
+                <ul>
+                  <li>Assuming blank text means zero.</li>
+                  <li>Trying to add a string number to a real number.</li>
+                  <li>Forgetting that booleans are capitalized: <code>True</code>, not <code>true</code>.</li>
+                </ul>
+              </section>
+              <p class="check-line">Check: can he explain why <code>"10" + "5"</code> is not <code>15</code>?</p>
+            </div>
+            <label class="understood-control">
+              <input type="checkbox" data-progress-id="types">
+              <span>Understood</span>
+            </label>
+          </details>
+
+          <details class="concept-card" data-group="python">
+            <summary>
+              <span class="concept-number">04</span>
+              <span class="summary-copy">
+                <span class="summary-title">Strings and text cleanup</span>
+                <span class="summary-text">Strings store text, and text often needs cleanup before analysis.</span>
+              </span>
+            </summary>
+            <div class="concept-body">
+              <section>
+                <h4>What It Means</h4>
+                <p>
+                  A string is text inside quotes. Text has useful methods:
+                  <code>.lower()</code> changes case, <code>.strip()</code>
+                  removes extra spaces, and <code>.replace()</code> swaps part
+                  of the text.
+                </p>
+                <p>
+                  Text must match exactly unless you clean it first.
+                  <code>"East"</code>, <code>"east"</code>, and
+                  <code>" East "</code> look similar to a person but are
+                  different to Python.
+                </p>
+              </section>
+              <section>
+                <h4>Why Analysts Care</h4>
+                <p>
+                  Categories like region, status, and channel often have messy
+                  capitalization or extra spaces. Cleaning text before grouping
+                  prevents split categories.
+                </p>
+              </section>
+              <section>
+                <h4>Example</h4>
+                <pre><code>region = " East "
+clean_region = region.strip().lower()
+
+print(clean_region)
+print(clean_region == "east")</code></pre>
+              </section>
+              <section>
+                <h4>Common Mistakes</h4>
+                <ul>
+                  <li>Comparing text before normalizing case and spaces.</li>
+                  <li>Forgetting quotes around text values.</li>
+                  <li>Using string methods on numbers before converting them to strings.</li>
+                </ul>
+              </section>
+              <p class="check-line">Check: can he clean <code>" Completed "</code> into <code>"completed"</code>?</p>
+            </div>
+            <label class="understood-control">
+              <input type="checkbox" data-progress-id="strings">
+              <span>Understood</span>
+            </label>
+          </details>
+
+          <details class="concept-card" data-group="python">
+            <summary>
+              <span class="concept-number">05</span>
+              <span class="summary-copy">
+                <span class="summary-title">Lists</span>
+                <span class="summary-text">A list stores multiple values in order.</span>
+              </span>
+            </summary>
+            <div class="concept-body">
+              <section>
+                <h4>What It Means</h4>
+                <p>
+                  A list uses square brackets and keeps items in order. Python
+                  indexes start at zero, so the first item is
+                  <code>items[0]</code>. Lists are useful when you have many
+                  related values and want to loop through them.
+                </p>
+              </section>
+              <section>
+                <h4>Why Analysts Care</h4>
+                <p>
+                  A list can hold column names, salary values, rows from a file,
+                  or calculated results. Even when pandas hides loops, the idea
+                  is still: do the same operation across many values.
+                </p>
+              </section>
+              <section>
+                <h4>Example</h4>
+                <pre><code>salaries = [68000, 72000, 74000]
+
+print(salaries[0])
+print(len(salaries))
+print(sum(salaries) / len(salaries))</code></pre>
+              </section>
+              <section>
+                <h4>Common Mistakes</h4>
+                <ul>
+                  <li>Using index 1 when he means the first item.</li>
+                  <li>Mixing unrelated values in one list.</li>
+                  <li>Forgetting that <code>len(salaries)</code> counts items, not dollars.</li>
+                </ul>
+              </section>
+              <p class="check-line">Check: can he explain what <code>salaries[0]</code> returns?</p>
+            </div>
+            <label class="understood-control">
+              <input type="checkbox" data-progress-id="lists">
+              <span>Understood</span>
+            </label>
+          </details>
+
+          <details class="concept-card" data-group="python">
+            <summary>
+              <span class="concept-number">06</span>
+              <span class="summary-copy">
+                <span class="summary-title">Dictionaries</span>
+                <span class="summary-text">A dictionary stores labeled values as key-value pairs.</span>
+              </span>
+            </summary>
+            <div class="concept-body">
+              <section>
+                <h4>What It Means</h4>
+                <p>
+                  A dictionary uses curly braces. Each key is a label, and each
+                  key points to a value. If a list is like a row of unnamed
+                  boxes, a dictionary is like a row where each box has a column
+                  name.
+                </p>
+              </section>
+              <section>
+                <h4>Why Analysts Care</h4>
+                <p>
+                  One spreadsheet row maps naturally to one dictionary:
+                  <code>{"region": "East", "revenue": 120}</code>. A list of
+                  dictionaries can represent a simple table before pandas is
+                  introduced.
+                </p>
+              </section>
+              <section>
+                <h4>Example</h4>
+                <pre><code>order = {
+    "region": "East",
+    "price": 24.50,
+    "quantity": 3
+}
+
+print(order["region"])
+print(order["price"] * order["quantity"])</code></pre>
+              </section>
+              <section>
+                <h4>Common Mistakes</h4>
+                <ul>
+                  <li>Misspelling a key and getting a <code>KeyError</code>.</li>
+                  <li>Using a list when labels would make the code clearer.</li>
+                  <li>Expecting duplicate keys to work; each key appears once.</li>
+                </ul>
+              </section>
+              <p class="check-line">Check: can he describe how one table row becomes one dictionary?</p>
+            </div>
+            <label class="understood-control">
+              <input type="checkbox" data-progress-id="dictionaries">
+              <span>Understood</span>
+            </label>
+          </details>
+
+          <details class="concept-card" data-group="flow" open>
+            <summary>
+              <span class="concept-number">07</span>
+              <span class="summary-copy">
+                <span class="summary-title">Comparisons and if statements</span>
+                <span class="summary-text">Comparisons ask true-or-false questions. If statements choose what runs.</span>
+              </span>
+            </summary>
+            <div class="concept-body">
+              <section>
+                <h4>What It Means</h4>
+                <p>
+                  A comparison returns <code>True</code> or <code>False</code>.
+                  Common comparisons are <code>==</code>, <code>!=</code>,
+                  <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, and
+                  <code>&lt;=</code>. An <code>if</code> statement runs code
+                  only when its condition is true.
+                </p>
+                <p>
+                  Use <code>elif</code> for another condition and
+                  <code>else</code> for the fallback. Use <code>and</code> when
+                  both conditions must be true. Use <code>or</code> when either
+                  one is enough.
+                </p>
+              </section>
+              <section>
+                <h4>Why Analysts Care</h4>
+                <p>
+                  Business rules are conditionals: high-value customer, late
+                  shipment, active subscription, risky account, qualified lead.
+                  If the rule is unclear, the code will classify rows badly.
+                </p>
+              </section>
+              <section>
+                <h4>Example</h4>
+                <pre><code>revenue = 1250
+orders = 12
+
+if revenue >= 1000 and orders >= 10:
+    segment = "priority"
+else:
+    segment = "standard"
+
+print(segment)</code></pre>
+              </section>
+              <section>
+                <h4>Common Mistakes</h4>
+                <ul>
+                  <li>Using <code>=</code> when he means <code>==</code>.</li>
+                  <li>Making overlapping rules where order changes the result.</li>
+                  <li>Forgetting the colon after <code>if</code>, <code>elif</code>, or <code>else</code>.</li>
+                </ul>
+              </section>
+              <p class="check-line">Check: can he explain why <code>and</code> is stricter than <code>or</code>?</p>
+            </div>
+            <label class="understood-control">
+              <input type="checkbox" data-progress-id="conditionals">
+              <span>Understood</span>
+            </label>
+          </details>
+
+          <details class="concept-card" data-group="flow" open>
+            <summary>
+              <span class="concept-number">08</span>
+              <span class="summary-copy">
+                <span class="summary-title">Loops</span>
+                <span class="summary-text">A loop repeats the same logic for every item in a collection.</span>
+              </span>
+            </summary>
+            <div class="concept-body">
+              <section>
+                <h4>What It Means</h4>
+                <p>
+                  A <code>for</code> loop takes one item at a time from a list
+                  or other collection. The loop variable is a temporary name for
+                  the current item. The indented lines are the body of the loop,
+                  and they run once for each item.
+                </p>
+                <p>
+                  An accumulator is a variable that collects a result across the
+                  loop. A total starts at <code>0</code>, then each item gets
+                  added to it. A count starts at <code>0</code>, then increases
+                  when a condition is true.
+                </p>
+              </section>
+              <section>
+                <h4>How To Trace It</h4>
+                <ol>
+                  <li>Write down the starting value of the accumulator.</li>
+                  <li>Write down the first list item.</li>
+                  <li>Run the indented body by hand.</li>
+                  <li>Repeat for each item until the loop is finished.</li>
+                </ol>
+              </section>
+              <section>
+                <h4>Example</h4>
+                <pre><code>revenues = [120, 85, 310]
+total = 0
+
+for revenue in revenues:
+    total = total + revenue
+    print("running total:", total)
+
+print("final total:", total)</code></pre>
+              </section>
+              <section>
+                <h4>Common Mistakes</h4>
+                <ul>
+                  <li>Forgetting to create <code>total = 0</code> before the loop.</li>
+                  <li>Indenting code incorrectly so it runs inside or outside the loop by accident.</li>
+                  <li>Confusing the list name <code>revenues</code> with the loop item <code>revenue</code>.</li>
+                </ul>
+              </section>
+              <p class="check-line">Check: can he say what <code>total</code> equals after each pass?</p>
+            </div>
+            <label class="understood-control">
+              <input type="checkbox" data-progress-id="loops">
+              <span>Understood</span>
+            </label>
+          </details>
+
+          <details class="concept-card" data-group="flow">
+            <summary>
+              <span class="concept-number">09</span>
+              <span class="summary-copy">
+                <span class="summary-title">Functions</span>
+                <span class="summary-text">A function gives a name to reusable logic.</span>
+              </span>
+            </summary>
+            <div class="concept-body">
+              <section>
+                <h4>What It Means</h4>
+                <p>
+                  A function packages code under a name. Parameters are inputs.
+                  <code>return</code> sends a value back to the caller. A good
+                  function does one job and has a name that tells you what that
+                  job is.
+                </p>
+                <p>
+                  <code>print()</code> is for showing a value to a human.
+                  <code>return</code> is for giving a value back to the program
+                  so later code can use it.
+                </p>
+              </section>
+              <section>
+                <h4>Why Analysts Care</h4>
+                <p>
+                  Functions keep analysis logic consistent. If conversion rate
+                  is defined once in a function, you are less likely to
+                  calculate it three different ways in one notebook.
+                </p>
+              </section>
+              <section>
+                <h4>Example</h4>
+                <pre><code>def conversion_rate(applications, interviews):
+    if applications == 0:
+        return 0
+    return interviews / applications
+
+rate = conversion_rate(120, 18)
+print(rate)</code></pre>
+              </section>
+              <section>
+                <h4>Common Mistakes</h4>
+                <ul>
+                  <li>Printing when the function should return.</li>
+                  <li>Creating one giant function that does every step.</li>
+                  <li>Ignoring edge cases like dividing by zero.</li>
+                </ul>
+              </section>
+              <p class="check-line">Check: can he explain what goes into the function and what comes out?</p>
+            </div>
+            <label class="understood-control">
+              <input type="checkbox" data-progress-id="functions">
+              <span>Understood</span>
+            </label>
+          </details>
+
+          <details class="concept-card" data-group="setup">
+            <summary>
+              <span class="concept-number">10</span>
+              <span class="summary-copy">
+                <span class="summary-title">Errors and debugging</span>
+                <span class="summary-text">An error is information. Debugging is finding the false assumption.</span>
+              </span>
+            </summary>
+            <div class="concept-body">
+              <section>
+                <h4>What It Means</h4>
+                <p>
+                  The traceback shows how Python reached the problem. The last
+                  line usually gives the most useful information: error type and
+                  error message. The file and line number tell you where to look.
+                </p>
+                <p>
+                  Debugging means making the hidden state visible. Print the
+                  value, print the type, and shrink the example until the broken
+                  assumption is obvious.
+                </p>
+              </section>
+              <section>
+                <h4>Debugging Routine</h4>
+                <ol>
+                  <li>Read the last line of the error.</li>
+                  <li>Find the exact file and line number.</li>
+                  <li>Print the variable involved.</li>
+                  <li>Print <code>type(variable)</code>.</li>
+                  <li>Test with one tiny input.</li>
+                </ol>
+              </section>
+              <section>
+                <h4>Example</h4>
+                <pre><code>salary = "72,000"
+
+print(salary)
+print(type(salary))
+
+# int(salary) fails until the comma is removed.
+clean_salary = int(salary.replace(",", ""))
+print(clean_salary)</code></pre>
+              </section>
+              <section>
+                <h4>Common Mistakes</h4>
+                <ul>
+                  <li>Changing random code without reading the error.</li>
+                  <li>Only looking at the first line of a traceback.</li>
+                  <li>Assuming the computer is wrong before checking the input value.</li>
+                </ul>
+              </section>
+              <p class="check-line">Check: can he identify error type, message, file, and line number?</p>
+            </div>
+            <label class="understood-control">
+              <input type="checkbox" data-progress-id="debugging">
+              <span>Understood</span>
+            </label>
+          </details>
+
+          <details class="concept-card" data-group="data">
+            <summary>
+              <span class="concept-number">11</span>
+              <span class="summary-copy">
+                <span class="summary-title">Files and CSVs</span>
+                <span class="summary-text">A CSV is a plain-text table, and reading files is how Python gets outside data.</span>
+              </span>
+            </summary>
+            <div class="concept-body">
+              <section>
+                <h4>What It Means</h4>
+                <p>
+                  CSV means comma-separated values. The first row often contains
+                  headers, and each later row contains values. Raw CSV data is
+                  text until Python parses it.
+                </p>
+                <p>
+                  A file path tells Python where the file lives. If the path is
+                  wrong, the code can be correct and still fail because Python
+                  cannot find the input file.
+                </p>
+              </section>
+              <section>
+                <h4>Why Analysts Care</h4>
+                <p>
+                  Analyst work often starts with exports from spreadsheets,
+                  databases, CRMs, applicant systems, support tools, or finance
+                  systems. Before analysis, confirm row count, headers, missing
+                  fields, and types.
+                </p>
+              </section>
+              <section>
+                <h4>Example</h4>
+                <pre><code>import csv
+
+with open("sales.csv", newline="") as file:
+    reader = csv.DictReader(file)
+    rows = list(reader)
+
+print(len(rows))
+print(rows[0])</code></pre>
+              </section>
+              <section>
+                <h4>Common Mistakes</h4>
+                <ul>
+                  <li>Assuming every CSV is cleanly comma-separated.</li>
+                  <li>Ignoring that imported values may be strings.</li>
+                  <li>Trusting column names before printing them.</li>
+                </ul>
+              </section>
+              <p class="check-line">Check: can he explain what a header row is?</p>
+            </div>
+            <label class="understood-control">
+              <input type="checkbox" data-progress-id="files-csv">
+              <span>Understood</span>
+            </label>
+          </details>
+
+          <details class="concept-card" data-group="data">
+            <summary>
+              <span class="concept-number">12</span>
+              <span class="summary-copy">
+                <span class="summary-title">Rows, columns, and observations</span>
+                <span class="summary-text">A row is one observation. A column is one attribute about every observation.</span>
+              </span>
+            </summary>
+            <div class="concept-body">
+              <section>
+                <h4>What It Means</h4>
+                <p>
+                  One row might mean one order, customer, job application,
+                  support ticket, employee, day, or website visit. A column is
+                  one attribute recorded for every row, such as date, source,
+                  status, price, quantity, region, or salary.
+                </p>
+              </section>
+              <section>
+                <h4>Why Analysts Care</h4>
+                <p>
+                  If he does not know what one row means, every metric is
+                  unstable. Counting orders is different from counting
+                  customers. Averaging daily totals is different from averaging
+                  row-level transactions.
+                </p>
+              </section>
+              <section>
+                <h4>Example</h4>
+                <pre><code>order = {
+    "order_id": 1001,
+    "region": "East",
+    "status": "Shipped",
+    "price": 24.50
+}</code></pre>
+              </section>
+              <section>
+                <h4>Common Mistakes</h4>
+                <ul>
+                  <li>Counting rows before knowing what a row represents.</li>
+                  <li>Treating an ID like a numeric measurement.</li>
+                  <li>Mixing row-level data with already summarized data.</li>
+                </ul>
+              </section>
+              <p class="check-line">Check: can he say what one row represents before writing code?</p>
+            </div>
+            <label class="understood-control">
+              <input type="checkbox" data-progress-id="rows-columns">
+              <span>Understood</span>
+            </label>
+          </details>
+
+          <details class="concept-card" data-group="pandas">
+            <summary>
+              <span class="concept-number">13</span>
+              <span class="summary-copy">
+                <span class="summary-title">pandas and DataFrames</span>
+                <span class="summary-text">pandas is the Python library analysts use for tables. A DataFrame is a table object.</span>
+              </span>
+            </summary>
+            <div class="concept-body">
+              <section>
+                <h4>What It Means</h4>
+                <p>
+                  A DataFrame has rows and columns, like a spreadsheet or SQL
+                  result. pandas gives you methods for inspecting, cleaning,
+                  filtering, grouping, joining, charting, and exporting tabular
+                  data.
+                </p>
+                <p>
+                  Do not memorize pandas randomly. Connect each method to a
+                  question: <code>head()</code> shows examples, <code>shape</code>
+                  shows size, <code>info()</code> shows columns, types, and
+                  missingness.
+                </p>
+              </section>
+              <section>
+                <h4>First Inspection Routine</h4>
+                <ol>
+                  <li>Load the CSV.</li>
+                  <li>Look at the first rows.</li>
+                  <li>Check row and column count.</li>
+                  <li>Check data types and missing values.</li>
+                </ol>
+              </section>
+              <section>
+                <h4>Example</h4>
+                <pre><code>import pandas as pd
+
+df = pd.read_csv("sales.csv")
+print(df.head())
+print(df.shape)
+print(df.info())</code></pre>
+              </section>
+              <section>
+                <h4>Common Mistakes</h4>
+                <ul>
+                  <li>Jumping to charts before inspecting the data.</li>
+                  <li>Confusing a DataFrame with a plain Python list.</li>
+                  <li>Ignoring data types in <code>info()</code>.</li>
+                </ul>
+              </section>
+              <p class="check-line">Check: can he explain what <code>head</code>, <code>shape</code>, and <code>info</code> each answer?</p>
+            </div>
+            <label class="understood-control">
+              <input type="checkbox" data-progress-id="pandas-dataframes">
+              <span>Understood</span>
+            </label>
+          </details>
+
+          <details class="concept-card" data-group="pandas">
+            <summary>
+              <span class="concept-number">14</span>
+              <span class="summary-copy">
+                <span class="summary-title">Selecting columns and filtering rows</span>
+                <span class="summary-text">Selecting chooses columns. Filtering chooses rows.</span>
+              </span>
+            </summary>
+            <div class="concept-body">
+              <section>
+                <h4>What It Means</h4>
+                <p>
+                  Selecting columns chooses which variables you want to look at.
+                  Filtering rows chooses which observations match a condition.
+                  These are different moves, and analysts use both constantly.
+                </p>
+                <p>
+                  <code>df["revenue"]</code> selects one column.
+                  <code>df["revenue"] &gt;= 1000</code> creates a true-or-false
+                  test for each row. <code>df.loc[condition, columns]</code>
+                  keeps matching rows and selected columns.
+                </p>
+              </section>
+              <section>
+                <h4>Why Analysts Care</h4>
+                <p>
+                  Most business questions start by narrowing the table:
+                  completed orders only, one region, one month, customers above
+                  a threshold, or just the columns needed for the question.
+                </p>
+              </section>
+              <section>
+                <h4>Example</h4>
+                <pre><code>high_value = df.loc[
+    df["revenue"] >= 1000,
+    ["customer", "region", "revenue"]
+]
+
+print(high_value.head())
+print(len(high_value))</code></pre>
+              </section>
+              <section>
+                <h4>Common Mistakes</h4>
+                <ul>
+                  <li>Filtering on the wrong column because names look similar.</li>
+                  <li>Forgetting parentheses around combined conditions.</li>
+                  <li>Not checking whether the filter returned zero rows.</li>
+                </ul>
+              </section>
+              <p class="check-line">Check: can he explain selecting columns versus filtering rows?</p>
+            </div>
+            <label class="understood-control">
+              <input type="checkbox" data-progress-id="select-filter">
+              <span>Understood</span>
+            </label>
+          </details>
+
+          <details class="concept-card" data-group="pandas">
+            <summary>
+              <span class="concept-number">15</span>
+              <span class="summary-copy">
+                <span class="summary-title">Cleaning and missing values</span>
+                <span class="summary-text">Cleaning makes messy input consistent enough to analyze honestly.</span>
+              </span>
+            </summary>
+            <div class="concept-body">
+              <section>
+                <h4>What It Means</h4>
+                <p>
+                  Cleaning handles problems like messy column names, missing
+                  cells, duplicate rows, bad dates, inconsistent categories, and
+                  numbers stored as text. Missing usually means unknown, not
+                  recorded, not applicable, or lost. It does not automatically
+                  mean zero.
+                </p>
+              </section>
+              <section>
+                <h4>Why Analysts Care</h4>
+                <p>
+                  Cleaning choices change answers. Dropping rows may bias the
+                  result. Filling missing values with zero can be false. Keeping
+                  duplicates can inflate totals. Good analysts state what they
+                  changed and why.
+                </p>
+              </section>
+              <section>
+                <h4>Example</h4>
+                <pre><code>df.columns = df.columns.str.lower().str.replace(" ", "_")
+df = df.drop_duplicates()
+df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")
+df["price"] = pd.to_numeric(df["price"], errors="coerce")
+
+print(df.isna().sum())</code></pre>
+              </section>
+              <section>
+                <h4>Common Mistakes</h4>
+                <ul>
+                  <li>Replacing every missing value with zero.</li>
+                  <li>Dropping rows before checking how many rows are lost.</li>
+                  <li>Cleaning categories after grouping instead of before.</li>
+                </ul>
+              </section>
+              <p class="check-line">Check: can he explain why missing salary is not salary of zero?</p>
+            </div>
+            <label class="understood-control">
+              <input type="checkbox" data-progress-id="cleaning-missing">
+              <span>Understood</span>
+            </label>
+          </details>
+
+          <details class="concept-card" data-group="pandas">
+            <summary>
+              <span class="concept-number">16</span>
+              <span class="summary-copy">
+                <span class="summary-title">Grouping and aggregation</span>
+                <span class="summary-text">Grouping splits rows into categories. Aggregation calculates one result per group.</span>
+              </span>
+            </summary>
+            <div class="concept-body">
+              <section>
+                <h4>What It Means</h4>
+                <p>
+                  <code>groupby</code> chooses the category column, such as
+                  region, source, status, month, or product. Aggregation chooses
+                  the calculation, such as count, sum, average, minimum, or
+                  maximum. Sorting helps reveal the biggest or smallest groups.
+                </p>
+              </section>
+              <section>
+                <h4>Why Analysts Care</h4>
+                <p>
+                  Business users need comparisons: revenue by region, orders by
+                  channel, applications by source, churn by plan, or tickets by
+                  priority. Grouping is how rows become summaries.
+                </p>
+              </section>
+              <section>
+                <h4>Example</h4>
+                <pre><code>summary = (
+    df.groupby("region")
+      .agg(
+          orders=("order_id", "count"),
+          revenue=("revenue", "sum")
+      )
+      .sort_values("revenue", ascending=False)
+)
+
+print(summary)</code></pre>
+              </section>
+              <section>
+                <h4>Common Mistakes</h4>
+                <ul>
+                  <li>Counting a column with missing values when row count is intended.</li>
+                  <li>Using an average when a total answers the question better.</li>
+                  <li>Comparing groups with very different sample sizes without saying so.</li>
+                </ul>
+              </section>
+              <p class="check-line">Check: can he say what <code>groupby</code>, <code>agg</code>, and <code>sort_values</code> each do?</p>
+            </div>
+            <label class="understood-control">
+              <input type="checkbox" data-progress-id="grouping">
+              <span>Understood</span>
+            </label>
+          </details>
+
+          <details class="concept-card" data-group="pandas">
+            <summary>
+              <span class="concept-number">17</span>
+              <span class="summary-copy">
+                <span class="summary-title">Joining tables</span>
+                <span class="summary-text">A join combines tables using a shared key.</span>
+              </span>
+            </summary>
+            <div class="concept-body">
+              <section>
+                <h4>What It Means</h4>
+                <p>
+                  A join connects two tables through a shared column, usually an
+                  ID. A left join keeps every row from the left table and adds
+                  matching information from the right table. An inner join keeps
+                  only rows that match in both tables.
+                </p>
+              </section>
+              <section>
+                <h4>Why Analysts Care</h4>
+                <p>
+                  Real data is split across tables: orders and customers,
+                  applications and recruiters, tickets and accounts. Joins are
+                  powerful, but they can duplicate or drop rows if the key is
+                  wrong.
+                </p>
+              </section>
+              <section>
+                <h4>Example</h4>
+                <pre><code>merged = orders.merge(customers, on="customer_id", how="left")
+
+print(len(orders), len(merged))
+print(merged["customer_name"].isna().sum())</code></pre>
+              </section>
+              <section>
+                <h4>Common Mistakes</h4>
+                <ul>
+                  <li>Joining on names instead of stable IDs.</li>
+                  <li>Not checking row count before and after the merge.</li>
+                  <li>Using an inner join and accidentally dropping unmatched records.</li>
+                </ul>
+              </section>
+              <p class="check-line">Check: can he explain which rows a left join keeps?</p>
+            </div>
+            <label class="understood-control">
+              <input type="checkbox" data-progress-id="joins">
+              <span>Understood</span>
+            </label>
+          </details>
+
+          <details class="concept-card" data-group="data">
+            <summary>
+              <span class="concept-number">18</span>
+              <span class="summary-copy">
+                <span class="summary-title">Charts and business takeaways</span>
+                <span class="summary-text">A chart is a visual answer to a question, and a takeaway connects it to a decision.</span>
+              </span>
+            </summary>
+            <div class="concept-body">
+              <section>
+                <h4>What It Means</h4>
+                <p>
+                  Use bar charts for comparing categories, line charts for
+                  trends over time, and scatter plots for relationships between
+                  two numeric variables. A chart should make comparison easier,
+                  not just make the notebook look busy.
+                </p>
+              </section>
+              <section>
+                <h4>Why Analysts Care</h4>
+                <p>
+                  The job is not only to make a chart. The job is to explain
+                  what changed, why it might matter, what caveat limits the
+                  conclusion, and what someone should investigate or do next.
+                </p>
+              </section>
+              <section>
+                <h4>Example</h4>
+                <pre><code>ax = summary["revenue"].head(8).plot(
+    kind="bar",
+    title="Revenue by region"
+)
+ax.set_xlabel("Region")
+ax.set_ylabel("Revenue")
+
+finding = "West has the highest revenue."
+caveat = "Check order size before assuming it has more customers."</code></pre>
+              </section>
+              <section>
+                <h4>Common Mistakes</h4>
+                <ul>
+                  <li>Choosing a chart before writing the question.</li>
+                  <li>Forgetting axis labels.</li>
+                  <li>Reporting a number without a caveat or next step.</li>
+                </ul>
+              </section>
+              <p class="check-line">Check: can he turn one chart into a finding, caveat, and next step?</p>
+            </div>
+            <label class="understood-control">
+              <input type="checkbox" data-progress-id="charts-takeaways">
+              <span>Understood</span>
+            </label>
+          </details>
+        </div>
       </section>
 
       <section id="data" class="section-band split">
@@ -182,12 +1235,33 @@ df["price"] = pd.to_numeric(df["price"], errors="coerce")</code></pre>
           <p class="section-kicker">Check understanding</p>
           <h2>Review Questions</h2>
           <p>
-            Use these to confirm he understands the concepts. Good answers use
-            a definition, a tiny example, and a reason the idea matters for data.
+            Use these out loud. Good answers include a definition, a tiny code
+            example, and why the concept matters for data analysis.
           </p>
         </div>
 
-        <div class="drill-board" id="review-board"></div>
+        <div class="drill-board">
+          <article class="drill-card"><span>Python</span><p>What is the difference between a value and a variable?</p></article>
+          <article class="drill-card"><span>Python</span><p>Why does type matter before doing math on a column?</p></article>
+          <article class="drill-card"><span>Python</span><p>When would you use a list instead of a dictionary?</p></article>
+          <article class="drill-card"><span>Python</span><p>How does a for loop process a list one item at a time?</p></article>
+          <article class="drill-card"><span>Python</span><p>What is an accumulator in a loop?</p></article>
+          <article class="drill-card"><span>Python</span><p>What is the difference between print and return?</p></article>
+          <article class="drill-card"><span>Debugging</span><p>What should you read first in an error message?</p></article>
+          <article class="drill-card"><span>Data</span><p>What does one row represent in a dataset?</p></article>
+          <article class="drill-card"><span>Data</span><p>Why can a missing value be different from zero?</p></article>
+          <article class="drill-card"><span>Data</span><p>What is a metric definition?</p></article>
+          <article class="drill-card"><span>pandas</span><p>What does df.head() show?</p></article>
+          <article class="drill-card"><span>pandas</span><p>What does df.info() reveal that df.head() does not?</p></article>
+          <article class="drill-card"><span>pandas</span><p>What is the difference between selecting columns and filtering rows?</p></article>
+          <article class="drill-card"><span>pandas</span><p>Why should you count rows before and after a merge?</p></article>
+          <article class="drill-card"><span>pandas</span><p>What does groupby do before aggregation happens?</p></article>
+          <article class="drill-card"><span>Charts</span><p>When is a bar chart the right choice?</p></article>
+          <article class="drill-card"><span>Charts</span><p>Why should every chart have a takeaway?</p></article>
+          <article class="drill-card"><span>Business</span><p>What is the difference between a finding and a recommendation?</p></article>
+          <article class="drill-card"><span>Business</span><p>What caveat would you mention before trusting a result?</p></article>
+          <article class="drill-card"><span>Workflow</span><p>How would you explain your analysis so someone else can rerun it?</p></article>
+        </div>
       </section>
     </main>
 
