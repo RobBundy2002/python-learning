@@ -1,0 +1,26 @@
+{
+  "name": "python-learning",
+  "version": "0.1.0",
+  "homepage": "https://robbundy2002.github.io/python-learning",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "build": "node scripts/build.js",
+    "test": "node scripts/test.js",
+    "validate": "node scripts/validate-content.js",
+    "screenshots": "node scripts/capture-screenshots.js"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {}
+}

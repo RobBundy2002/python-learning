@@ -1,0 +1,155 @@
+{
+  "site": {
+    "title": "Python Data Analyst Weekend",
+    "tagline": "A one-weekend Python sprint for a beginner preparing for data analyst work.",
+    "audience": "A beginner who needs practical Python, pandas, portfolio, and interview practice.",
+    "heroImage": "assets/weekend-python-workspace.png"
+  },
+  "schedule": [
+    {
+      "id": "friday-night",
+      "day": "Friday",
+      "window": "7:00 PM - 9:30 PM",
+      "theme": "Setup and Python basics",
+      "focus": "Install tools, run scripts, and learn variables, lists, dictionaries, loops, and functions."
+    },
+    {
+      "id": "saturday-core",
+      "day": "Saturday",
+      "window": "9:00 AM - 5:00 PM",
+      "theme": "pandas and analysis reps",
+      "focus": "Load CSV files, clean data, group records, calculate metrics, and make charts."
+    },
+    {
+      "id": "sunday-portfolio",
+      "day": "Sunday",
+      "window": "9:00 AM - 5:00 PM",
+      "theme": "Portfolio and interview practice",
+      "focus": "Create one analyst notebook, write a README, and practice explaining the project."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "environment",
+      "day": "Friday",
+      "timebox": "30 min",
+      "title": "Environment check",
+      "outcome": "Run Python, install packages, and open a notebook.",
+      "topics": ["terminal", "python", "pip", "jupyter"],
+      "interviewAngle": "Be able to explain how you set up and rerun your work.",
+      "exercise": "Create a folder, run a Python file, and install pandas.",
+      "snippet": "python3 --version\npython3 -m pip install pandas matplotlib jupyter"
+    },
+    {
+      "id": "syntax",
+      "day": "Friday",
+      "timebox": "75 min",
+      "title": "Python survival syntax",
+      "outcome": "Use values, variables, lists, dictionaries, loops, and functions.",
+      "topics": ["variables", "lists", "dictionaries", "loops", "functions"],
+      "interviewAngle": "Trace inputs, transformations, and outputs without guessing.",
+      "exercise": "Calculate total revenue from a small list of order dictionaries.",
+      "snippet": "orders = [{\"price\": 24.5, \"qty\": 3}, {\"price\": 10, \"qty\": 5}]\ntotal = sum(order[\"price\"] * order[\"qty\"] for order in orders)\nprint(total)"
+    },
+    {
+      "id": "csv",
+      "day": "Saturday",
+      "timebox": "60 min",
+      "title": "CSV inspection",
+      "outcome": "Read rows, inspect headers, and spot obvious data quality problems.",
+      "topics": ["csv", "files", "headers", "data quality"],
+      "interviewAngle": "Name the checks you run before trusting a dataset.",
+      "exercise": "Print row count, column names, and blank required fields.",
+      "snippet": "import pandas as pd\n\ndf = pd.read_csv(\"sales.csv\")\nprint(df.shape)\nprint(df.info())"
+    },
+    {
+      "id": "cleaning",
+      "day": "Saturday",
+      "timebox": "90 min",
+      "title": "Clean messy data",
+      "outcome": "Fix column names, missing values, dates, duplicate rows, and bad types.",
+      "topics": ["cleaning", "missing values", "dates", "duplicates"],
+      "interviewAngle": "Explain why cleaning choices can change the final metric.",
+      "exercise": "Create a cleaned dataframe and document every rule.",
+      "snippet": "df.columns = df.columns.str.lower().str.replace(\" \", \"_\")\ndf = df.drop_duplicates()\ndf[\"order_date\"] = pd.to_datetime(df[\"order_date\"], errors=\"coerce\")"
+    },
+    {
+      "id": "metrics",
+      "day": "Saturday",
+      "timebox": "90 min",
+      "title": "Metrics and grouping",
+      "outcome": "Calculate totals, counts, averages, rates, and top segments.",
+      "topics": ["groupby", "aggregation", "sorting", "metrics"],
+      "interviewAngle": "Tie every number to a business question.",
+      "exercise": "Find revenue by region and the highest-value product category.",
+      "snippet": "summary = (\n    df.groupby(\"region\")[\"revenue\"]\n      .sum()\n      .sort_values(ascending=False)\n)\nprint(summary)"
+    },
+    {
+      "id": "portfolio",
+      "day": "Sunday",
+      "timebox": "180 min",
+      "title": "Portfolio notebook",
+      "outcome": "Publish one clear notebook with questions, charts, findings, and caveats.",
+      "topics": ["notebooks", "charts", "storytelling", "github"],
+      "interviewAngle": "Explain the project in three minutes: problem, method, result, next step.",
+      "exercise": "Write three findings and one recommendation from a sales dataset.",
+      "snippet": "ax = summary.head(8).plot(kind=\"bar\", title=\"Revenue by region\")\nax.set_xlabel(\"Region\")\nax.set_ylabel(\"Revenue\")"
+    }
+  ],
+  "drills": [
+    {
+      "id": "list-dict-set",
+      "language": "Python",
+      "prompt": "What is the difference between a list, dictionary, and set?",
+      "answerShape": "Define each one, give a tiny analyst example, then explain when you would choose it."
+    },
+    {
+      "id": "debug-total",
+      "language": "Python",
+      "prompt": "How would you debug a total that looks too high?",
+      "answerShape": "Check row count, duplicates, filters, nulls, types, and a small hand-calculated sample."
+    },
+    {
+      "id": "missing-values",
+      "language": "pandas",
+      "prompt": "How do you find missing values and decide what to do with them?",
+      "answerShape": "Show isna counts, explain business meaning, then choose drop, fill, or flag."
+    },
+    {
+      "id": "groupby",
+      "language": "pandas",
+      "prompt": "Explain groupby to someone who knows Excel pivot tables.",
+      "answerShape": "Compare rows grouped by category, aggregation, and a sorted summary table."
+    },
+    {
+      "id": "joins",
+      "language": "SQL",
+      "prompt": "What is the difference between an inner join and a left join?",
+      "answerShape": "Explain matched rows, retained rows, and when missing lookup data matters."
+    },
+    {
+      "id": "business-impact",
+      "language": "Business",
+      "prompt": "What action should the business take from your top finding?",
+      "answerShape": "State the finding, the confidence level, the recommended action, and what to measure next."
+    }
+  ],
+  "cheatsheet": [
+    {
+      "topic": "Python sweet spot",
+      "detail": "Fast scripts, notebooks, data cleaning, charts, pandas, and one-off analysis."
+    },
+    {
+      "topic": "pandas sweet spot",
+      "detail": "Loading, cleaning, filtering, joining, grouping, and summarizing tabular data."
+    },
+    {
+      "topic": "Analyst answer pattern",
+      "detail": "State the question, define the metric, check the data, show the result, recommend the next move."
+    },
+    {
+      "topic": "Weekend priority",
+      "detail": "Prefer practical fluency over breadth: loops, collections, files, functions, pandas, and explaining results."
+    }
+  ]
+}
