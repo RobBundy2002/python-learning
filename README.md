@@ -1,6 +1,6 @@
-# Python Data Analyst Weekend
+# Python Data Analyst Field Guide
 
-A static GitHub Pages site for teaching Python to a future data analyst in one weekend.
+A static GitHub Pages site that explains Python fundamentals and data-analysis concepts for a beginner preparing for analyst work.
 
 ## Local Preview
 

@@ -48,7 +48,7 @@ function start(port) {
   });
 
   server.listen(port, "0.0.0.0", () => {
-    console.log(`Weekend Analyst Bootcamp running at http://localhost:${port}`);
+    console.log(`Python Data Analyst Field Guide running at http://localhost:${port}`);
   });
 }
 

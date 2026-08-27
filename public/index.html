@@ -5,38 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="A one-weekend Python learning plan for a future data analyst."
+      content="A detailed Python and data-analysis field guide for a beginner preparing for data analyst work."
     >
-    <title>Python Data Analyst Weekend</title>
+    <title>Python Data Analyst Field Guide</title>
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <header class="app-header">
-      <a class="brand" href="#top" aria-label="Python Data Analyst Weekend home">
+      <a class="brand" href="#top" aria-label="Python Data Analyst Field Guide home">
         <span class="brand-mark" aria-hidden="true">Py</span>
-        <span>Data Analyst Weekend</span>
+        <span>Data Analyst Field Guide</span>
       </a>
       <nav class="top-nav" aria-label="Primary navigation">
-        <a href="#plan">Plan</a>
-        <a href="#labs">Labs</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#interview">Interview</a>
+        <a href="#path">Path</a>
+        <a href="#concepts">Concepts</a>
+        <a href="#data">Data</a>
+        <a href="#review">Review</a>
       </nav>
     </header>
 
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow">One weekend. Job-focused Python.</p>
-          <h1 id="hero-title">Teach Python for data analyst work fast.</h1>
+          <p class="eyebrow">Python fundamentals for analyst work</p>
+          <h1 id="hero-title">Learn the ideas before memorizing syntax.</h1>
           <p class="hero-lede">
-            A tight sprint that gets a beginner from setup to a portfolio-ready
-            analysis with Python, pandas, charts, and interview practice.
+            This guide explains the basic programming and data concepts a new
+            analyst needs: variables, types, loops, functions, files, pandas,
+            cleaning, grouping, charts, and how to reason about each step.
           </p>
           <div class="hero-actions" aria-label="Primary actions">
-            <a class="button primary" href="#plan">Start the schedule</a>
-            <a class="button secondary" href="#portfolio">Build the project</a>
+            <a class="button primary" href="#concepts">Start with concepts</a>
+            <a class="button secondary" href="#data">Study data work</a>
           </div>
         </div>
         <figure class="hero-media">
@@ -47,11 +48,11 @@
         </figure>
       </section>
 
-      <section class="dashboard" aria-label="Weekend progress dashboard">
+      <section class="dashboard" aria-label="Learning progress dashboard">
         <div class="progress-panel">
           <div>
-            <p class="section-kicker">Live checklist</p>
-            <h2>Weekend Progress</h2>
+            <p class="section-kicker">Understanding tracker</p>
+            <h2>Concept Progress</h2>
           </div>
           <div class="progress-meter" aria-live="polite">
             <span id="progress-value">0%</span>
@@ -61,153 +62,137 @@
           </div>
         </div>
 
-        <div class="stat-grid" aria-label="Sprint targets">
+        <div class="stat-grid" aria-label="Guide contents">
           <div class="stat">
-            <span>3</span>
-            <p>sessions</p>
+            <span>19</span>
+            <p>core concepts</p>
           </div>
           <div class="stat">
-            <span>12</span>
-            <p>hands-on labs</p>
+            <span>40+</span>
+            <p>plain-English explanations</p>
           </div>
           <div class="stat">
-            <span>1</span>
-            <p>portfolio project</p>
+            <span>20+</span>
+            <p>code examples</p>
           </div>
           <div class="stat">
             <span>20</span>
-            <p>interview prompts</p>
+            <p>review questions</p>
           </div>
         </div>
       </section>
 
-      <section id="plan" class="section-band">
+      <section id="path" class="section-band">
         <div class="section-heading">
-          <p class="section-kicker">Run of show</p>
-          <h2>Weekend Plan</h2>
+          <p class="section-kicker">Learning path</p>
+          <h2>Teach It In This Order</h2>
           <p>
-            Keep the pace practical: explain for ten minutes, code for twenty,
-            review mistakes, then ship a small result.
+            Start with the mental model, then Python building blocks, then data
+            analysis habits. Each block builds vocabulary he will reuse later.
           </p>
         </div>
 
-        <div class="timeline" id="timeline"></div>
+        <div class="timeline" id="path-list"></div>
       </section>
 
-      <section id="labs" class="section-band light">
+      <section id="concepts" class="section-band light">
         <div class="section-heading">
-          <p class="section-kicker">Practice loop</p>
-          <h2>Labs That Matter For Analyst Work</h2>
+          <p class="section-kicker">Detailed lessons</p>
+          <h2>Concept Explanations</h2>
           <p>
-            Each lab has one clear outcome and a checkbox. Progress is saved in
-            this browser.
+            These are teaching notes, not a task list. Read the explanation,
+            run the example, then mark the concept only when he can explain it
+            without looking.
           </p>
         </div>
 
-        <div class="tabs" role="tablist" aria-label="Lab filters">
+        <div class="tabs" role="tablist" aria-label="Concept filters">
           <button class="tab active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="tab" type="button" data-filter="setup" role="tab" aria-selected="false">Setup</button>
           <button class="tab" type="button" data-filter="python" role="tab" aria-selected="false">Python</button>
+          <button class="tab" type="button" data-filter="flow" role="tab" aria-selected="false">Flow</button>
+          <button class="tab" type="button" data-filter="data" role="tab" aria-selected="false">Data</button>
           <button class="tab" type="button" data-filter="pandas" role="tab" aria-selected="false">pandas</button>
-          <button class="tab" type="button" data-filter="project" role="tab" aria-selected="false">Project</button>
         </div>
 
-        <div class="lab-grid" id="lab-grid"></div>
+        <div class="concept-list" id="concept-list"></div>
       </section>
 
-      <section id="cheatsheet" class="section-band split">
+      <section id="data" class="section-band split">
         <div class="section-heading compact">
-          <p class="section-kicker">Reference</p>
-          <h2>Python Analyst Cheat Sheet</h2>
+          <p class="section-kicker">Analyst thinking</p>
+          <h2>How Data Work Fits Together</h2>
           <p>
-            The minimum syntax worth drilling before moving into data analysis.
+            Data analysis is a repeatable chain: load rows, inspect shape,
+            clean issues, calculate metrics, compare groups, then explain what
+            the result means.
           </p>
         </div>
 
-        <div class="cheatsheet-grid">
+        <div class="data-flow">
           <article class="note">
-            <h3>Read a CSV</h3>
-            <pre><code>import pandas as pd
-
-df = pd.read_csv("sales.csv")
-print(df.head())
-print(df.info())</code></pre>
+            <h3>Rows and Columns</h3>
+            <p>
+              A row is one observation: one order, customer, ticket, visit, or
+              employee. A column is one attribute about every row, like date,
+              region, status, price, or quantity.
+            </p>
+            <pre><code>order_id, region, price, quantity
+1001, East, 24.50, 3
+1002, West, 10.00, 5</code></pre>
           </article>
           <article class="note">
-            <h3>Clean Columns</h3>
-            <pre><code>df.columns = (
-    df.columns
-      .str.lower()
-      .str.replace(" ", "_")
-)
-df = df.dropna(subset=["revenue"])</code></pre>
+            <h3>Metric Definition</h3>
+            <p>
+              A metric is a rule for turning rows into a number. Revenue is not
+              just "money"; it is usually price times quantity. A bad definition
+              makes clean code produce a bad answer.
+            </p>
+            <pre><code>df["revenue"] = df["price"] * df["quantity"]
+revenue_by_region = df.groupby("region")["revenue"].sum()</code></pre>
           </article>
           <article class="note">
-            <h3>Group and Sort</h3>
-            <pre><code>summary = (
-    df.groupby("region")["revenue"]
-      .sum()
-      .sort_values(ascending=False)
+            <h3>Cleaning Choices</h3>
+            <p>
+              Missing dates, duplicate orders, and text stored as numbers can
+              change the answer. Cleaning means making those assumptions
+              visible before calculating the final result.
+            </p>
+            <pre><code>df = df.drop_duplicates()
+df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")
+df["price"] = pd.to_numeric(df["price"], errors="coerce")</code></pre>
+          </article>
+          <article class="note">
+            <h3>Finding Meaning</h3>
+            <p>
+              Analysts compare groups because raw totals rarely explain
+              themselves. Ask which group is bigger, which changed, which is
+              unusual, and what decision someone can make from that.
+            </p>
+            <pre><code>summary = df.groupby("channel").agg(
+    orders=("order_id", "count"),
+    revenue=("revenue", "sum")
 )</code></pre>
           </article>
-          <article class="note">
-            <h3>Ask Better Questions</h3>
-            <ul>
-              <li>What changed?</li>
-              <li>Which segment matters most?</li>
-              <li>Is this missing, duplicated, or skewed?</li>
-              <li>What would the business do next?</li>
-            </ul>
-          </article>
         </div>
       </section>
 
-      <section id="portfolio" class="section-band project-section">
+      <section id="review" class="section-band light">
         <div class="section-heading">
-          <p class="section-kicker">Sunday deliverable</p>
-          <h2>Portfolio Project Brief</h2>
+          <p class="section-kicker">Check understanding</p>
+          <h2>Review Questions</h2>
           <p>
-            The goal is not a giant app. The goal is a clean notebook, a clear
-            README, and a small set of decisions backed by data.
+            Use these to confirm he understands the concepts. Good answers use
+            a definition, a tiny example, and a reason the idea matters for data.
           </p>
         </div>
 
-        <div class="project-layout">
-          <article class="project-brief">
-            <h3>Sales Performance Analysis</h3>
-            <p>
-              Use a public or sample sales CSV. Clean it, answer five business
-              questions, chart the results, and write the story like a junior
-              analyst would send it to a manager.
-            </p>
-            <ol>
-              <li>Load and inspect the data.</li>
-              <li>Clean column names, missing values, and dates.</li>
-              <li>Calculate revenue, order count, average order value, and top segments.</li>
-              <li>Create three charts that answer specific questions.</li>
-              <li>Publish the notebook and README on GitHub.</li>
-            </ol>
-          </article>
-
-          <div class="deliverable-list" id="deliverable-list"></div>
-        </div>
-      </section>
-
-      <section id="interview" class="section-band light">
-        <div class="section-heading">
-          <p class="section-kicker">Job prep</p>
-          <h2>Interview Drill Board</h2>
-          <p>
-            Practice answers out loud. The bar is simple: explain the code,
-            explain the data, explain the business takeaway.
-          </p>
-        </div>
-
-        <div class="drill-board" id="drill-board"></div>
+        <div class="drill-board" id="review-board"></div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>Built for a one-weekend Python sprint. Progress is stored locally in your browser.</p>
+      <p>Built as a detailed Python and data-analysis learning guide. Progress is stored locally in your browser.</p>
       <button class="text-button" id="reset-progress" type="button">Reset progress</button>
     </footer>
 

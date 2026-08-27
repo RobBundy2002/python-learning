@@ -41,7 +41,7 @@ if (curriculum) {
 }
 
 if (!appSource.includes("localStorage")) {
-  fail("public/app.js must persist checklist progress with localStorage.");
+  fail("public/app.js must persist concept progress with localStorage.");
 }
 
 ["styles.css", "app.js", "manifest.json"].forEach((asset) => {
@@ -65,6 +65,22 @@ if (!/data analyst/i.test(indexSource) || !/Python/i.test(indexSource)) {
   fail("visible page copy must clearly mention Python and data analyst work.");
 }
 
+["Why It Matters", "How To Teach It", "Common Mistakes", "Check For Understanding"].forEach((phrase) => {
+  if (!appSource.includes(phrase)) {
+    fail(`concept guide must include ${phrase} sections.`);
+  }
+});
+
+if (appSource.match(/group: "/g).length < 15) {
+  fail("concept guide must include at least 15 detailed concept entries.");
+}
+
+["Portfolio Project", "Labs That Matter"].forEach((phrase) => {
+  if (indexSource.includes(phrase)) {
+    fail(`visible page copy should not use old ${phrase} framing.`);
+  }
+});
+
 if (!stylesSource.includes("@media")) {
   fail("public/styles.css must include responsive media queries.");
 }
@@ -83,8 +99,8 @@ function validateSite(site) {
     return;
   }
 
-  if (!/python/i.test(site.tagline) || !/data analyst/i.test(site.tagline)) {
-    fail("site tagline must clearly mention Python and data analyst focus.");
+  if (!/python/i.test(site.tagline) || !/data-analysis|data analysis|data analyst/i.test(site.tagline)) {
+    fail("site tagline must clearly mention Python and data-analysis focus.");
   }
 
   if (!fs.existsSync(path.join(publicDir, site.heroImage))) {
@@ -140,7 +156,7 @@ function validateLessons(lessons) {
 }
 
 function validateDrills(drills) {
-  const validLanguages = ["Python", "pandas", "SQL", "Charts", "Business", "Portfolio", "Statistics", "Workflow"];
+  const validLanguages = ["Python", "pandas", "SQL", "Charts", "Business", "Portfolio", "Statistics", "Workflow", "Data"];
 
   if (!Array.isArray(drills) || drills.length < 6) {
     fail("drills must include at least six prompts.");
